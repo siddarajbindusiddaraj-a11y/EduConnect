@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EduConnect - Quiz Result</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Quiz Result</h1>
+
+<h2>
+    Your Score:
+    <span th:text="${score}"></span>
+    /
+    <span th:text="${total}"></span>
+</h2>
+
+<p th:if="${total > 0 and score == total}">
+    Excellent! You answered all questions correctly!
+</p>
+
+<p th:if="${total > 0 and score < total}">
+    Good effort! Keep practicing.
+</p>
+
+<br>
+
+<a href="/quiz">Try Again</a>
+<br><br>
+
+<a href="/dashboard.html">Back to Student Dashboard</a>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

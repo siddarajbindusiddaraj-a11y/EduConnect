@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Home</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .home-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .home-hero {
+            padding: 45px 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1769aa, #48a9e6);
+            color: white;
+        }
+
+        .home-hero h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .home-hero p {
+            font-size: 17px;
+        }
+
+        .portal-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .portal-card {
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .portal-card h2 {
+            color: #1769aa;
+        }
+
+        .portal-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .portal-card a:hover {
+            background: #0d4777;
+        }
+        .navbar {
+            background: #1769aa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="/home.html">🎓 EduConnect</a>
+
+    <div>
+        <a href="/home.html">Home</a>
+        <a href="/login.html">Student</a>
+        <a href="/admin-login.html">Admin</a>
+    </div>
+</nav>
+<div class="home-container">
+
+    <section class="home-hero">
+        <h1>EduConnect 🎓</h1>
+        <p>Smart Education Management System</p>
+        <p>Learn • Grow • Succeed</p>
+    </section>
+
+    <section class="portal-container">
+
+        <div class="portal-card">
+            <h2>👨‍🎓 Student Portal</h2>
+            <p>Access your dashboard, attendance, marks, notes and online quizzes.</p>
+            <a href="/login.html">Student Login</a>
+        </div>
+
+        <div class="portal-card">
+            <h2>🛡️ Admin Portal</h2>
+            <p>Manage students, attendance, marks, study materials and quizzes.</p>
+            <a href="/admin-login.html">Admin Login</a>
+        </div>
+
+    </section>
+
+    <p style="margin-top:40px;">
+        © 2026 EduConnect | Smart Education Management System
+    </p>
+
+</div>
+
+</body>
+</html>

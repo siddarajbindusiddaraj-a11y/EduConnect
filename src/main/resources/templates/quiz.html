@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EduConnect - Online Quiz</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>EduConnect Online Quiz</h1>
+
+<p th:if="${#lists.isEmpty(questions)}">
+    No quiz questions available yet.
+</p>
+
+<div th:unless="${#lists.isEmpty(questions)}">
+
+    <h2>⏱ Time Remaining</h2>
+
+    <h2 id="quizTimer"
+        th:attr="data-duration=${durationMinutes}">
+        Loading timer...
+    </h2>
+
+    <form id="quizForm" action="/quiz/submit" method="post">
+
+        <input type="hidden"
+               name="studentEmail"
+               id="studentEmail">
+
+        <div th:each="q, stat : ${questions}">
+            <h3>
+                <span th:text="${stat.count}"></span>.
+                <span th:text="${q.question}"></span>
+            </h3>
+
+            <label>
+                <input type="radio"
+                       th:name="${'answer_' + q.id}"
+                       value="A" required>
+                <span th:text="${q.optionA}"></span>
+            </label>
+            <br>
+
+            <label>
+                <input type="radio"
+                       th:name="${'answer_' + q.id}"
+                       value="B">
+                <span th:text="${q.optionB}"></span>
+            </label>
+            <br>
+
+            <label>
+                <input type="radio"
+                       th:name="${'answer_' + q.id}"
+                       value="C">
+                <span th:text="${q.optionC}"></span>
+            </label>
+            <br>
+
+            <label>
+                <input type="radio"
+                       th:name="${'answer_' + q.id}"
+                       value="D">
+                <span th:text="${q.optionD}"></span>
+            </label>
+            <br><br>
+        </div>
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+<br>
+<a href="/dashboard.html">Back to Dashboard</a>
+
+<script>
+    document.getElementById("studentEmail").value =
+        sessionStorage.getItem("studentEmail") || "";
+
+    const timerElement = document.getElementById("quizTimer");
+    const quizForm = document.getElementById("quizForm");
+
+    if (timerElement && quizForm) {
+
+        let remainingSeconds =
+            Number(timerElement.dataset.duration) * 60;
+
+        function updateTimer() {
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = remainingSeconds % 60;
+
+            timerElement.textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+
+            if (remainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is over! Your quiz will be submitted now.");
+                quizForm.submit();
+                return;
+            }
+
+            remainingSeconds--;
+        }
+
+        updateTimer();
+
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        quizForm.addEventListener("submit", function() {
+            clearInterval(timerInterval);
+        });
+    }
+</script>
+
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+
+</body>
+</html>

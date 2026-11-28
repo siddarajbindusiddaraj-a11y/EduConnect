@@ -1,0 +1,373 @@
+/* GENERAL PAGE DESIGN */
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+    color: #1e293b;
+}
+
+/* HEADINGS */
+h1 {
+    color: #3730a3;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #4338ca;
+    margin-top: 30px;
+}
+
+/* FORMS */
+form {
+    background: white;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* INPUT FIELDS */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 5px rgba(79,70,229,0.3);
+}
+
+/* BUTTONS */
+button {
+    background: #4f46e5;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #3730a3;
+    transform: translateY(-2px);
+}
+
+/* STUDENT LIST */
+#studentList {
+    background: white;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* DASHBOARD STATISTICS */
+#studentCount,
+#attendanceCount,
+#marksCount {
+    font-weight: bold;
+    color: #4f46e5;
+    font-size: 22px;
+}
+
+/* TABLE DESIGN */
+table {
+    width: 100%;
+    max-width: 900px;
+    margin: 25px auto;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+th {
+    background: #4338ca;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #eef2ff;
+}
+
+/* SEARCH BOX */
+#searchStudent {
+    max-width: 350px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
+/* DASHBOARD CARDS */
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.dashboard-card {
+    background: white;
+    width: 220px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.dashboard-card h3 {
+    color: #334155;
+}
+
+.dashboard-card p {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.students-card {
+    border-top: 5px solid #2563eb;
+}
+
+.attendance-card {
+    border-top: 5px solid #16a34a;
+}
+
+.marks-card {
+    border-top: 5px solid #9333ea;
+}
+/* ===== EDUCONNECT PROFESSIONAL THEME ===== */
+
+:root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --navy: #0f172a;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #1e293b;
+    --border: #e2e8f0;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1 {
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+button {
+    background: var(--primary);
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, 0.15);
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+input, textarea, select {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+form, .dashboard-card, #studentList {
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+table {
+    border-radius: 12px;
+}
+
+th {
+    background: var(--navy);
+    padding: 15px;
+}
+
+td {
+    padding: 14px;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.dashboard-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+/* ADMIN WELCOME BANNER */
+
+.welcome-banner {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: white;
+    padding: 30px;
+    margin: 25px auto;
+    border-radius: 16px;
+    max-width: 1100px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.18);
+}
+
+.welcome-banner h2 {
+    color: white;
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.welcome-banner p {
+    color: #dbeafe;
+    margin: 0;
+}
+/* EDUCONNECT FOOTER */
+
+.educonnect-footer {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.educonnect-footer p {
+    margin: 5px;
+}
+/* STUDENT PROFILE CARD FIX */
+
+.dashboard-card {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#studentEmail {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.dashboard-card p {
+    text-align: left;
+}
+/* PROFESSIONAL STUDENT PROFILE */
+
+.profile-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-row span {
+    text-align: right;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}/* ATTENDANCE STATUS COLORS */
+
+.present-status {
+    color: #15803d;
+    background: #dcfce7;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.absent-status {
+    color: #b91c1c;
+    background: #fee2e2;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+/* MARKS PASS/FAIL STATUS COLORS */
+.pass-status {
+    color: #15803d;
+    background: #dcfce7;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.fail-status {
+    color: #b91c1c;
+    background: #fee2e2;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}

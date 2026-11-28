@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Marks Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        .form-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #243b64;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #365789;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf0f8;
+            color: #243b64;
+        }
+            .error-message {
+                background: #ffe5e5;
+                color: #b00020;
+                padding: 12px;
+                border-radius: 8px;
+                margin-bottom: 15px;
+                font-weight:bold;
+            }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>EduConnect - Marks Management</h1>
+    <p>Enter and view student marks.</p>
+
+    <div class="form-box">
+        <h2>Add Student Marks</h2>
+        <div th:if="${errorMessage}"
+             class="error-message"
+             th:text="${errorMessage}">
+        </div>
+        <form action="/marks/save" method="post">
+
+            <label>Student ID</label>
+            <input type="number" name="studentId"
+                   placeholder="Enter student ID" required min="1">
+
+            <label>Subject</label>
+            <input type="text" name="subject"
+                   placeholder="Enter subject name" required>
+
+            <label>Total Marks</label>
+            <input type="number" name="totalMarks"
+                   placeholder="Enter total marks" required min="1">
+
+            <label>Marks Obtained</label>
+            <input type="number" name="marksObtained"
+                   placeholder="Enter marks obtained" required min="0">
+
+            <button type="submit">Save Marks</button>
+        </form>
+    </div>
+
+    <h2>Marks Records</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student ID</th>
+            <th>Subject</th>
+            <th>Total Marks</th>
+            <th>Marks Obtained</th>
+            <th>Percentage</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="mark : ${marksList}">
+            <td th:text="${mark.id}"></td>
+            <td th:text="${mark.studentId}"></td>
+            <td th:text="${mark.subject}"></td>
+            <td th:text="${mark.totalMarks}"></td>
+            <td th:text="${mark.marksObtained}"></td>
+            <td th:text="${#numbers.formatDecimal(mark.percentage, 1, 2)} + '%'"></td>
+            <td th:text="${mark.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Student Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+<nav style="background-color:#1769aa; padding:15px; text-align:center; border-radius:10px;">
+    <a href="/home.html" style="color:white; margin:15px; text-decoration:none;">Home</a>
+
+    <a href="/login.html" style="color:white; margin:15px; text-decoration:none;">Student</a>
+
+    <a href="/admin-login.html" style="color:white; margin:15px; text-decoration:none;">Admin</a>
+</nav>
+<div class="welcome-banner">
+    <h2>Welcome to Your EduConnect Dashboard 👋</h2>
+    <p>Your learning journey starts here. Access your profile, attendance, marks, quizzes and study materials.</p>
+</div>
+
+<h1>Student Dashboard</h1>
+
+<h2>👤 Student Profile</h2>
+
+<div class="dashboard-card profile-card">
+    <div class="profile-row">
+        <strong>👤 Name</strong>
+        <span id="studentName">Loading...</span>
+    </div>
+
+    <div class="profile-row">
+        <strong>📧 Email</strong>
+        <span id="studentEmail">Loading...</span>
+    </div>
+
+    <div class="profile-row">
+        <strong>🎓 Course</strong>
+        <span id="studentCourse">Loading...</span>
+    </div>
+</div>
+
+<h2>📅 My Attendance</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody id="attendanceTable">
+    <tr><td colspan="2">Loading attendance...</td></tr>
+    </tbody>
+</table>
+
+<h2>📊 My Marks</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Subject</th>
+        <th>Marks</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody id="marksTable">
+    <tr><td colspan="5">Loading marks...</td></tr>
+    </tbody>
+</table>
+
+<h2>📚 Student Services</h2>
+
+<div class="dashboard-cards">
+    <div class="dashboard-card">
+        <h3>Study Notes</h3>
+        <p>Access your study materials.</p>
+        <button onclick="window.location.href='/notes'">
+            📚 Study Notes
+        </button>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Online Quiz</h3>
+        <p>Test your knowledge.</p>
+        <button onclick="window.location.href='/quiz'">
+            📝 Online Quiz
+        </button>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Quiz History</h3>
+        <p>View your previous quiz scores.</p>
+        <button onclick="window.location.href='/quiz/history?studentEmail=' + encodeURIComponent(sessionStorage.getItem('studentEmail') || '')">
+            🏆 My Quiz History
+        </button>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Registration</h3>
+        <p>Open student registration.</p>
+        <button onclick="window.location.href='/index.html'">
+            📝 Student Registration
+        </button>
+    </div>
+</div>
+
+<button onclick="logoutStudent()">Logout</button>
+
+<script>
+    const email = sessionStorage.getItem("studentEmail");
+
+    async function loadStudentDashboard() {
+
+        if (!email) {
+            alert("Please login first.");
+            window.location.href = "/login.html";
+            return;
+        }
+
+        try {
+            // Load student profile
+            const profileResponse = await fetch(
+                "/students/profile?email=" + encodeURIComponent(email)
+            );
+
+            if (!profileResponse.ok) {
+                throw new Error("Unable to load student profile.");
+            }
+
+            const student = await profileResponse.json();
+
+            document.getElementById("studentName").textContent =
+                student.name || "Not available";
+
+            document.getElementById("studentEmail").textContent =
+                student.email || email;
+
+            document.getElementById("studentCourse").textContent =
+                student.course || "Not available";
+
+            sessionStorage.setItem("studentId", student.id);
+
+            // Load attendance
+            const attendanceResponse = await fetch(
+                "/attendance/student/" + student.id
+            );
+
+            const attendanceTable =
+                document.getElementById("attendanceTable");
+
+            if (attendanceResponse.ok) {
+                const attendance = await attendanceResponse.json();
+
+                attendanceTable.innerHTML = "";
+
+                if (attendance.length === 0) {
+                    attendanceTable.innerHTML =
+                        '<tr><td colspan="2">No attendance records found.</td></tr>';
+                } else {
+                    attendance.forEach(item => {
+                        const row = document.createElement("tr");
+
+                        const dateCell = document.createElement("td");
+                        dateCell.textContent = item.date || "-";
+
+                        const statusCell = document.createElement("td");
+                        statusCell.textContent = item.status || "-";
+
+                        if (item.status && item.status.toLowerCase() === "present") {
+                            statusCell.classList.add("present-status");
+                        } else if (item.status && item.status.toLowerCase() === "absent") {
+                            statusCell.classList.add("absent-status");
+                        }
+
+                        row.appendChild(dateCell);
+                        row.appendChild(statusCell);
+                        attendanceTable.appendChild(row);
+                    });
+                }
+            } else {
+                attendanceTable.innerHTML =
+                    '<tr><td colspan="2">Unable to load attendance.</td></tr>';
+            }
+
+            // Load marks
+            const marksResponse = await fetch(
+                "/marks/student/" + student.id
+            );
+
+            const marksTable = document.getElementById("marksTable");
+
+            if (marksResponse.ok) {
+                const marks = await marksResponse.json();
+
+                marksTable.innerHTML = "";
+
+                if (marks.length === 0) {
+                    marksTable.innerHTML =
+                        '<tr><td colspan="5">No marks records found.</td></tr>';
+                } else {
+                    marks.forEach(item => {
+                        const row = document.createElement("tr");
+
+                        const values = [
+                            item.subject || "-",
+                            item.marksObtained ?? item.marks ?? "-",
+                            item.totalMarks ?? item.total ?? "-",
+                            item.percentage != null
+                                ? item.percentage + "%"
+                                : "-",
+                            item.status || "-"
+                        ];
+                        values.forEach(value => {
+                            const cell = document.createElement("td");
+                            cell.textContent = value;
+                            row.appendChild(cell);
+                        });
+                        values.forEach((value, index) => {
+                            const cell = document.createElement("td");
+                            cell.textContent = value;
+
+                            if (index === 4) {
+                                if (String(value).toUpperCase() === "PASS") {
+                                    cell.classList.add("pass-status");
+                                } else if (String(value).toUpperCase() === "FAIL") {
+                                    cell.classList.add("fail-status");
+                                }
+                            }
+
+                            row.appendChild(cell);
+                        });
+                        marksTable.appendChild(row);
+                    });
+                }
+            } else {
+                marksTable.innerHTML =
+                    '<tr><td colspan="5">Unable to load marks.</td></tr>';
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to load dashboard data. Please check the server.");
+        }
+    }
+
+    function logoutStudent() {
+        sessionStorage.removeItem("studentEmail");
+        sessionStorage.removeItem("studentId");
+        window.location.href = "/login.html";
+    }
+
+    loadStudentDashboard();
+</script>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

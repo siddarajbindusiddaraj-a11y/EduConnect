@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect Attendance</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        .form-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input, select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #243b64;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #365789;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf0f8;
+            color: #243b64;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>EduConnect - Attendance Management</h1>
+
+    <p>Mark and view student attendance.</p>
+
+    <div class="form-box">
+
+        <h2>Mark Attendance</h2>
+
+        <form action="/attendance/save" method="post">
+
+            <label>Student ID</label>
+            <input type="number" name="studentId"
+                   placeholder="Enter student ID" required>
+
+            <label>Date</label>
+            <input type="date" name="date" required>
+
+            <label>Attendance Status</label>
+            <select name="status" required>
+                <option value="">Select status</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+
+            <button type="submit">Save Attendance</button>
+
+        </form>
+
+    </div>
+
+    <h2>Attendance Records</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Attendance ID</th>
+            <th>Student ID</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="attendance : ${attendanceList}">
+            <td th:text="${attendance.id}"></td>
+            <td th:text="${attendance.studentId}"></td>
+            <td th:text="${attendance.date}"></td>
+            <td th:text="${attendance.status}"></td>
+        </tr>
+
+        </tbody>
+    </table>
+
+</div>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

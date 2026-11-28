@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EduConnect - Study Notes</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>EduConnect Study Notes</h1>
+
+<h2>Upload Study Material (Admin)</h2>
+
+<form th:if="${isAdmin}"
+      action="/admin/notes/upload"
+      method="post"
+      enctype="multipart/form-data">
+    <input type="text" name="title"
+           placeholder="Note Title" required>
+    <br><br>
+
+    <textarea name="description"
+              placeholder="Description"></textarea>
+    <br><br>
+
+    <input type="file" name="file" required>
+    <br><br>
+
+    <button type="submit">Upload Notes</button>
+</form>
+
+<hr>
+
+<h2>Available Study Notes</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Upload Date</th>
+        <th>Download</th>
+    </tr>
+
+    <tr th:each="note : ${notes}">
+        <td th:text="${note.title}"></td>
+        <td th:text="${note.description}"></td>
+        <td th:text="${note.uploadDate}"></td>
+        <td>
+            <a th:href="@{/notes/download/{id}(id=${note.id})}">
+                Download
+            </a>
+        </td>
+    </tr>
+</table>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

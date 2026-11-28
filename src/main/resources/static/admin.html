@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect Admin Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fb;
+            color: #243047;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0 35px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            border-left: 5px solid #2563eb;
+        }
+
+        .attendance-card {
+            border-left-color: #16a34a;
+        }
+
+        .marks-card {
+            border-left-color: #9333ea;
+        }
+
+        .dashboard-card h3 {
+            margin-top: 0;
+            color: #64748b;
+        }
+
+        .dashboard-card p {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        .student-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        #searchStudent {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        .delete-button {
+            background: #dc2626;
+            padding: 8px 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+
+            .student-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<nav style="background-color:#1769aa; padding:15px; text-align:center; border-radius:10px;">
+    <a href="/home.html" style="color:white; margin:15px; text-decoration:none;">Home</a>
+
+    <a href="/login.html" style="color:white; margin:15px; text-decoration:none;">Student</a>
+
+    <a href="/admin-login.html" style="color:white; margin:15px; text-decoration:none;">Admin</a>
+
+<header>
+    <h1>EduConnect Admin</h1>
+    <button class="logout" onclick="logoutAdmin()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome-banner">
+        <h2>Welcome to EduConnect Admin Dashboard 👋</h2>
+        <p>Manage students, attendance, marks, quizzes and study materials all in one place.</p>
+    </div>
+    <p>Manage your students, attendance and marks.</p>
+
+    <div class="navigation">
+        <button onclick="document.getElementById('studentsSection').scrollIntoView()">
+            Manage Students
+        </button>
+
+        <button onclick="window.location.href='/attendance'">
+            Manage Attendance
+        </button>
+
+        <button onclick="window.location.href='/marks'">
+            Manage Marks
+        </button>
+        <button onclick="window.location.href='/notes'">
+            Manage Study Notes
+        </button>
+        <button onclick="window.location.href='/admin/quiz'">
+            Manage Quiz
+        </button>
+        <button onclick="window.location.href='/admin/quiz/results'">
+            📊 View All Quiz Results
+        </button>
+        <button onclick="window.location.href='/quiz'">
+            Online Quiz
+        </button>
+    </div>
+
+    <h2>Dashboard Overview</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card students-card">
+            <h3>Total Students</h3>
+            <p id="studentCount">0</p>
+        </div>
+
+        <div class="dashboard-card attendance-card">
+            <h3>Total Attendance</h3>
+            <p id="attendanceCount">0</p>
+        </div>
+
+        <div class="dashboard-card marks-card">
+            <h3>Total Marks</h3>
+            <p id="marksCount">0</p>
+        </div>
+
+    </div>
+
+    <div class="student-section" id="studentsSection">
+
+        <h2>Registered Students</h2>
+
+        <input type="text" id="searchStudent"
+               placeholder="Search by name or email"
+               onkeyup="searchStudents()">
+
+        <button onclick="loadStudents()">Refresh Students</button>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    async function loadStudents() {
+        try {
+            const response = await fetch('/students');
+
+            if (!response.ok) {
+                throw new Error('Unable to load students');
+            }
+
+            const students = await response.json();
+            const table = document.getElementById('studentTable');
+
+            table.innerHTML = '';
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+
+                [student.id, student.name, student.email].forEach(value => {
+                    const cell = document.createElement('td');
+                    cell.textContent = value ?? '';
+                    row.appendChild(cell);
+                });
+
+                const actionCell = document.createElement('td');
+                const deleteButton = document.createElement('button');
+
+                deleteButton.textContent = 'Delete';
+                deleteButton.className = 'delete-button';
+
+                deleteButton.onclick = async function() {
+                    if (confirm('Are you sure you want to delete this student?')) {
+                        const deleteResponse = await fetch('/students/' + student.id, {
+                            method: 'DELETE'
+                        });
+
+                        if (deleteResponse.ok) {
+                            alert('Student deleted successfully!');
+                            loadStudents();
+                            loadDashboardStats();
+                        } else {
+                            alert('Unable to delete student');
+                        }
+                    }
+                };
+
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+                table.appendChild(row);
+            });
+
+            searchStudents();
+
+        } catch (error) {
+            console.error('Student loading error:', error);
+            alert('Unable to load students.');
+        }
+    }
+
+    async function loadDashboardStats() {
+        try {
+            const response = await fetch('/admin/dashboard');
+
+            if (!response.ok) {
+                throw new Error('Failed to load dashboard statistics');
+            }
+
+            const stats = await response.json();
+
+            document.getElementById('studentCount').textContent =
+                stats.totalStudents;
+
+            document.getElementById('attendanceCount').textContent =
+                stats.totalAttendance;
+
+            document.getElementById('marksCount').textContent =
+                stats.totalMarks;
+
+        } catch (error) {
+            console.error('Dashboard error:', error);
+        }
+    }
+
+    function searchStudents() {
+        const search = document.getElementById('searchStudent')
+            .value.toLowerCase();
+
+        const rows = document.querySelectorAll('#studentTable tr');
+
+        rows.forEach(row => {
+            const name = row.cells[1].textContent.toLowerCase();
+            const email = row.cells[2].textContent.toLowerCase();
+
+            row.style.display =
+                name.includes(search) || email.includes(search)
+                    ? ''
+                    : 'none';
+        });
+    }
+
+    async function logoutAdmin() {
+        try {
+            const response = await fetch('/admin/logout');
+
+            if (response.ok) {
+                alert('Admin logged out successfully!');
+                window.location.href = 'login.html';
+            } else {
+                alert('Logout failed!');
+            }
+
+        } catch (error) {
+            alert('Something went wrong during logout.');
+            console.error(error);
+        }
+    }
+
+    loadStudents();
+    loadDashboardStats();
+
+</script>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

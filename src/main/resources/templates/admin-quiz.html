@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EduConnect - Manage Quiz</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Manage Online Quiz</h1>
+<h2>⏱ Set Quiz Time Limit</h2>
+
+<form action="/admin/quiz/timer" method="post">
+
+    <label for="durationMinutes">
+        Quiz Duration (Minutes):
+    </label>
+
+    <input
+            type="number"
+            id="durationMinutes"
+            name="durationMinutes"
+            min="1"
+            max="180"
+            th:value="${durationMinutes}"
+            required
+    >
+
+    <button type="submit">Save Timer</button>
+
+</form>
+
+<hr>
+<h2>Add a Question</h2>
+
+<form action="/admin/quiz/add" method="post">
+
+    <label>Question:</label><br>
+    <input type="text" name="question" required>
+    <br><br>
+
+    <label>Option A:</label><br>
+    <input type="text" name="optionA" required>
+    <br><br>
+
+    <label>Option B:</label><br>
+    <input type="text" name="optionB" required>
+    <br><br>
+
+    <label>Option C:</label><br>
+    <input type="text" name="optionC" required>
+    <br><br>
+
+    <label>Option D:</label><br>
+    <input type="text" name="optionD" required>
+    <br><br>
+
+    <label>Correct Answer:</label><br>
+    <select name="correctAnswer" required>
+        <option value="">Select correct option</option>
+        <option value="A">Option A</option>
+        <option value="B">Option B</option>
+        <option value="C">Option C</option>
+        <option value="D">Option D</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Add Question</button>
+
+</form>
+
+<hr>
+
+<h2>Questions Added</h2>
+
+<p th:if="${#lists.isEmpty(questions)}">
+    No questions added yet.
+</p>
+
+<ul>
+    <li th:each="q : ${questions}"
+        th:text="${q.question}">
+    </li>
+</ul>
+
+<br>
+
+<a href="/admin.html">Back to Admin Dashboard</a>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>

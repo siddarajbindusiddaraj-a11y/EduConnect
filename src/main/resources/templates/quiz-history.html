@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EduConnect - Quiz History</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>My Quiz History</h1>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Score</th>
+        <th>Total Questions</th>
+        <th>Attempt Date</th>
+    </tr>
+
+    <tr th:each="result : ${results}">
+        <td th:text="${result.score}"></td>
+        <td th:text="${result.total}"></td>
+        <td th:text="${result.attemptDate}"></td>
+    </tr>
+</table>
+
+<p th:if="${#lists.isEmpty(results)}">
+    No quiz attempts found.
+</p>
+
+<br>
+<a href="/dashboard.html">Back to Dashboard</a>
+<footer class="educonnect-footer">
+    <p>© 2026 EduConnect | Smart Education Management System</p>
+    <p>Learn • Grow • Succeed 💙</p>
+</footer>
+</body>
+</html>
