@@ -1,10 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EduConnect Login</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .navbar {
+            background: #1769aa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .status-success {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .status-error {
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        .auth-link {
+            margin-top: 14px;
+            font-size: 15px;
+        }
+
+        .auth-link a {
+            color: #1d4ed8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
+<nav class="navbar">
+    <a href="/home.html">🎓 EduConnect</a>
+    <div>
+        <a href="/home.html">Home</a>
+        <a href="/register.html">Student Registration</a>
+        <a href="/login.html">Student Login</a>
+        <a href="/admin-login.html">Admin</a>
+    </div>
+</nav>
 
 <h1>Welcome to EduConnect</h1>
 <h2>Student Login</h2>
@@ -13,43 +73,64 @@
 <form id="loginForm">
 
     <input type="email" id="email"
-           placeholder="Enter Email" required>
+           placeholder="Enter Email" autocomplete="email" required>
     <br><br>
 
     <input type="password" id="password"
-           placeholder="Enter Password" required>
+           placeholder="Enter Password" autocomplete="current-password" required>
     <br><br>
 
     <button type="submit">Login</button>
 
 </form>
 
-<p id="message"></p>
+<p id="message" role="status" aria-live="polite"></p>
+<p class="auth-link">New student? <a href="/register.html">Student Registration</a></p>
 <script>
+    const messageEl = document.getElementById('message');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('registered') === 'true') {
+        messageEl.className = 'status-success';
+        messageEl.textContent = 'Registration successful! Please log in with your email and password.';
+    }
+
     document.getElementById('loginForm')
         .addEventListener('submit', async function(event) {
 
             event.preventDefault();
 
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            messageEl.className = '';
+            messageEl.textContent = '';
+
             const student = {
-                email: document.getElementById('email').value,
-                password: document.getElementById('password').value
+                email: email,
+                password: password
             };
 
-            const response = await fetch('/students/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(student)
-            });
-            const message = await response.text();
+            try {
+                const response = await fetch('/students/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(student)
+                });
+                const message = await response.text();
 
-            if (response.ok && message.includes('Login successful')) {
-                sessionStorage.setItem('studentEmail', student.email);
-                window.location.href = 'dashboard.html';
-            } else {
-                document.getElementById('message').textContent = message;
+                if (response.ok && message.includes('Login successful')) {
+                    sessionStorage.setItem('studentEmail', email.toLowerCase());
+                    window.location.href = 'dashboard.html';
+                } else {
+                    messageEl.className = 'status-error';
+                    messageEl.textContent = message || 'Invalid email or password.';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                messageEl.className = 'status-error';
+                messageEl.textContent = 'Unable to connect to the server. Please try again.';
             }
         });
 </script>
