@@ -48,6 +48,13 @@ class StudentRegistrationIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("href=\"/register\"")));
 
+        mockMvc.perform(get("/index.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Student Registration")))
+                .andExpect(content().string(containsString("href=\"/register\"")))
+                .andExpect(content().string(containsString("href=\"/login.html\"")))
+                .andExpect(content().string(containsString("href=\"/admin-login.html\"")));
+
         mockMvc.perform(get("/register"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Full Name")))

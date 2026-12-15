@@ -3,10 +3,45 @@
 <head>
     <title>EduConnect</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .portal-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px auto;
+        }
+
+        .portal-links a {
+            display: inline-block;
+            background: #1d4ed8;
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 3px 8px rgba(29, 78, 216, 0.15);
+        }
+
+        .portal-links a.register-btn {
+            background: #0d9488;
+        }
+
+        .portal-links a:hover {
+            opacity: 0.9;
+        }
+    </style>
 </head>
 <body>
 
 <h1>Welcome to EduConnect</h1>
+
+<div class="portal-links">
+    <a href="/register" class="register-btn">Student Registration</a>
+    <a href="/login.html">Student Login</a>
+    <a href="/admin-login.html">Admin Login</a>
+</div>
+
 <h2>Student Registration</h2>
 
 <form id="studentForm">
