@@ -8,7 +8,7 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "redirect:/home.html";
+        return "forward:/index.html";
     }
 
     @GetMapping("/register")
