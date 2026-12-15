@@ -40,17 +40,25 @@ class StudentRegistrationIntegrationTest {
         mockMvc.perform(get("/home.html"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Student Registration")))
-                .andExpect(content().string(containsString("/register.html")))
+                .andExpect(content().string(containsString("href=\"/register\"")))
                 .andExpect(content().string(containsString("Student Login")))
                 .andExpect(content().string(containsString("Admin Login")));
 
-        mockMvc.perform(get("/register.html"))
+        mockMvc.perform(get("/login.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/register\"")));
+
+        mockMvc.perform(get("/register"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Full Name")))
                 .andExpect(content().string(containsString("Email")))
                 .andExpect(content().string(containsString("Password")))
                 .andExpect(content().string(containsString("Course")))
                 .andExpect(content().string(containsString("/students/register")));
+
+        mockMvc.perform(get("/register.html"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/register"));
     }
 
     @Test

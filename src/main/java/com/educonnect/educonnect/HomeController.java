@@ -10,4 +10,14 @@ public class HomeController {
     public String home() {
         return "redirect:/home.html";
     }
+
+    @GetMapping("/register")
+    public String register() {
+        return "register";
+    }
+
+    @GetMapping("/register.html")
+    public String registerHtmlRedirect() {
+        return "redirect:/register";
+    }
 }
